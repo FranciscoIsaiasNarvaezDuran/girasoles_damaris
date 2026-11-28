@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>🌻 Para Damaris</title>
+  <meta name="theme-color" content="#8fd3f4">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==================== BASE ==================== */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root { --h: 1vh; }
+    @supports (height: 100dvh) { :root { --h: 1dvh; } }
+    html, body {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      overflow: hidden;
+      overscroll-behavior: none;      /* sin rebote ni "jalar para recargar" */
+      touch-action: none;             /* sin desplazar ni hacer zoom con los dedos */
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+    }
+    body {
+      font-family: "Quicksand", system-ui, sans-serif;
+      color: #5a3a12;
+      background: linear-gradient(180deg, #7ec8f0 0%, #b9e3f7 45%, #ffe9c4 78%, #ffd59a 100%);
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    /* ==================== SOL ==================== */
+    .sol {
+      position: absolute; top: calc(6 * var(--h)); right: 8vw;
+      width: 22vmin; height: 22vmin; border-radius: 50%;
+      background: radial-gradient(circle, #fff7c2 0%, #ffe066 45%, #ffc93c 70%, rgba(255,201,60,0) 72%);
+      box-shadow: 0 0 60px 25px rgba(255, 220, 100, .55);
+      z-index: 1;
+    }
+    .sol::before {
+      content: ""; position: absolute; inset: -60%;
+      border-radius: 50%;
+      background: repeating-conic-gradient(rgba(255,236,150,.35) 0deg 6deg, transparent 6deg 18deg);
+      -webkit-mask: radial-gradient(circle, transparent 30%, #000 32%, transparent 70%);
+              mask: radial-gradient(circle, transparent 30%, #000 32%, transparent 70%);
+      animation: girar 40s linear infinite;
+    }
+    @keyframes girar { to { transform: rotate(360deg); } }
+
+    /* ==================== NUBES ==================== */
+    .nube {
+      position: absolute; height: 9vmin; width: 26vmin;
+      background: #fff; border-radius: 999px; opacity: .85;
+      filter: blur(1px); z-index: 2;
+      animation: flotar linear infinite;
+    }
+    .nube::before, .nube::after {
+      content: ""; position: absolute; background: #fff; border-radius: 50%;
+    }
+    .nube::before { width: 11vmin; height: 11vmin; left: 4vmin; top: -5vmin; }
+    .nube::after  { width: 14vmin; height: 14vmin; left: 10vmin; top: -7vmin; }
+    @keyframes flotar { from { transform: translateX(-40vmin); } to { transform: translateX(calc(100vw + 40vmin)); } }
+
+    /* ==================== TARJETA DEL MENSAJE ==================== */
+    .tarjeta {
+      position: absolute; left: 50%; top: max(calc(4 * var(--h)), env(safe-area-inset-top));
+      transform: translateX(-50%);
+      width: min(90vw, 560px);
+      padding: 22px 24px 18px;
+      text-align: center;
+      background: rgba(255, 255, 255, .55);
+      -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+      border: 2px solid rgba(255, 255, 255, .8);
+      border-radius: 26px;
+      box-shadow: 0 10px 30px rgba(120, 80, 0, .18);
+      z-index: 50;
+      opacity: 0;
+      animation: aparecer 1.2s ease-out 1.6s forwards;
+    }
+    @keyframes aparecer {
+      from { opacity: 0; transform: translate(-50%, -20px) scale(.96); }
+      to   { opacity: 1; transform: translate(-50%, 0) scale(1); }
+    }
+    .tarjeta h1 {
+      font-family: "Pacifico", cursive; font-weight: 400;
+      font-size: clamp(2rem, 8vw, 3.2rem); line-height: 1.25;
+      color: #e08a00;
+      text-shadow: 0 2px 0 #fff3c4, 0 4px 12px rgba(224, 138, 0, .35);
+    }
+    .tarjeta .subtitulo { font-weight: 700; font-size: clamp(1rem, 4vw, 1.25rem); margin: 4px 0 10px; color: #8a5a00; }
+    .tarjeta .mensaje   { font-size: clamp(.95rem, 3.6vw, 1.1rem); line-height: 1.55; }
+    .tarjeta .firma     { font-family: "Pacifico", cursive; margin-top: 12px; color: #c27400; font-size: 1.1rem; }
+
+    .pista {
+      position: absolute; left: 50%; bottom: max(calc(2.5 * var(--h)), env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      font-weight: 700; font-size: .9rem; color: #fff;
+      background: rgba(90, 58, 18, .45); padding: 6px 14px; border-radius: 999px;
+      z-index: 60; opacity: 0;
+      animation: aparecerPista 1s ease 4s forwards, latir 2s ease-in-out 5s infinite;
+      transition: opacity .6s;
+    }
+    @keyframes aparecerPista { to { opacity: 1; } }
+    @keyframes latir { 50% { transform: translateX(-50%) scale(1.06); } }
+
+    /* ==================== CAMPO ==================== */
+    #campo { position: absolute; inset: 0; z-index: 10; pointer-events: none; }
+
+    .colina { position: absolute; left: -10%; width: 120%; border-radius: 50% 50% 0 0; }
+    .colina.c1 { bottom: 0; height: calc(34 * var(--h)); background: linear-gradient(#9ccf5b, #6fae3a); }
+    .colina.c2 { bottom: 0; height: calc(24 * var(--h)); background: linear-gradient(#7bbf45, #4e8f2a); }
+    .colina.c3 { bottom: calc(-2 * var(--h)); height: calc(14 * var(--h)); background: linear-gradient(#5aa335, #3b7320); }
+
+    /* Cada girasol = contenedor que crece + contenedor que se mece */
+    .girasol {
+      position: absolute;
+      transform-origin: 50% 100%;
+      animation: crecer 1.4s cubic-bezier(.2, .9, .3, 1.2) both;
+    }
+    @keyframes crecer { from { transform: scaleY(0) scaleX(.6); } to { transform: none; } }
+
+    .mece {
+      position: absolute; inset: 0;
+      transform-origin: 50% 100%;
+      animation: mecer var(--dur, 3s) ease-in-out var(--delay, 0s) infinite alternate;
+      will-change: transform;
+    }
+    @keyframes mecer {
+      from { transform: rotate(calc(var(--ang, 3deg) * -1)); }
+      to   { transform: rotate(var(--ang, 3deg)); }
+    }
+
+    .tallo {
+      position: absolute; left: 50%; bottom: 0;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, #3f7d1f, #6cb33a 50%, #3f7d1f);
+      border-radius: 99px;
+    }
+    .hoja {
+      position: absolute;
+      background: linear-gradient(135deg, #7cc443, #3c7a1e);
+      border-radius: 0 100% 0 100%;
+    }
+    .cabeza {
+      position: absolute; left: 50%; top: 0;
+      transform: translateX(-50%) rotate(var(--giro, 0deg));
+      overflow: visible;
+      filter: drop-shadow(0 3px 3px rgba(90, 50, 0, .25));
+    }
+
+    /* ==================== PÉTALOS VOLANDO ==================== */
+    .petalo-vuela {
+      position: absolute; z-index: 40; pointer-events: none;
+      width: 14px; height: 26px;
+      background: linear-gradient(#ffd23a, #f4a300);
+      border-radius: 50% 50% 50% 50% / 80% 80% 20% 20%;
+      animation: volar var(--t, 7s) linear forwards;
+    }
+    @keyframes volar {
+      0%   { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+      10%  { opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)); opacity: 0; }
+    }
+
+    .confeti { width: 8px; height: 12px; border-radius: 2px; background: var(--c); }
+
+    /* ==================== GLOBOS ==================== */
+    .globo {
+      position: absolute; bottom: -120px; z-index: 30;
+      width: 54px; height: 66px;
+      border-radius: 50% 50% 48% 48% / 55% 55% 45% 45%;
+      background: radial-gradient(circle at 32% 28%, rgba(255,255,255,.75) 0 8%, var(--c) 30%, var(--c2) 100%);
+      box-shadow: inset -6px -8px 14px rgba(0,0,0,.12);
+      animation: subir var(--t) linear forwards;
+      cursor: pointer;
+    }
+    .globo::before {   /* nudito */
+      content: ""; position: absolute; left: 50%; bottom: -6px; transform: translateX(-50%);
+      border: 6px solid transparent; border-bottom-color: var(--c2); border-top: 0;
+    }
+    .globo::after {    /* hilo */
+      content: ""; position: absolute; left: 50%; top: 100%; width: 1.5px; height: 70px;
+      background: rgba(120, 90, 40, .55); transform-origin: top;
+      animation: hilo 1.6s ease-in-out infinite alternate;
+    }
+    @keyframes subir {
+      0%   { transform: translate(0, 0) rotate(-4deg); }
+      25%  { transform: translate(var(--vaiven), calc(-30 * var(--h))) rotate(4deg); }
+      50%  { transform: translate(0, calc(-60 * var(--h))) rotate(-4deg); }
+      75%  { transform: translate(var(--vaiven), calc(-90 * var(--h))) rotate(4deg); }
+      100% { transform: translate(0, calc(-120 * var(--h) - 200px)) rotate(-4deg); }
+    }
+    @keyframes hilo { from { transform: rotate(-8deg); } to { transform: rotate(8deg); } }
+
+    /* girasol tocado: salta y gira */
+    .cabeza { pointer-events: auto; cursor: pointer; }
+    .cabeza.feliz { animation: feliz .9s cubic-bezier(.3, 1.6, .5, 1); }
+    @keyframes feliz {
+      0%   { transform: translateX(-50%) rotate(var(--giro)) scale(1); }
+      40%  { transform: translateX(-50%) translateY(-12%) rotate(calc(var(--giro) + 200deg)) scale(1.25); }
+      100% { transform: translateX(-50%) rotate(calc(var(--giro) + 360deg)) scale(1); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mece, .sol::before, .nube { animation: none !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="sol"></div>
+  <div class="nube" style="top: calc(14 * var(--h)); animation-duration: 70s; animation-delay: -10s;"></div>
+  <div class="nube" style="top: calc(26 * var(--h)); animation-duration: 95s; animation-delay: -50s; transform: scale(.7);"></div>
+
+  <!-- ============================================================
+       ✏️  EDITA AQUÍ TU MENSAJE
+       Cambia solo el texto que está entre las etiquetas.
+       ============================================================ -->
+  <header class="tarjeta">
+    <h1>¡Feliz cumpleaños, Damaris!</h1>
+    <p class="subtitulo">🎂 Este campo de girasoles es para&nbsp;ti&nbsp;🌻</p>
+    <p class="mensaje">
+      Que este nuevo año te encuentre como a los girasoles: siempre mirando hacia la luz.
+      Te mereces todo lo bonito que te está pasando y mucho más.
+      ¡Que tengas un día increíble!
+    </p>
+    <p class="firma">Con cariño, Isaias</p>
+  </header>
+  <!-- ============================================================ -->
+
+  <div id="campo">
+    <div class="colina c1"></div>
+    <div class="colina c2"></div>
+    <div class="colina c3"></div>
+  </div>
+
+  <p class="pista">Toca los globos 🎈 y los girasoles 🌻</p>
+
+  <!-- Dibujo del girasol (se genera una vez y se reutiliza en todas las flores) -->
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <linearGradient id="gPetalo" x1="0" y1="1" x2="0" y2="0">
+        <stop offset="0" stop-color="#f6a400"/>
+        <stop offset="1" stop-color="#ffd83a"/>
+      </linearGradient>
+      <linearGradient id="gPetaloAtras" x1="0" y1="1" x2="0" y2="0">
+        <stop offset="0" stop-color="#d98200"/>
+        <stop offset="1" stop-color="#f7b500"/>
+      </linearGradient>
+      <radialGradient id="gCentro">
+        <stop offset="0" stop-color="#6b3f12"/>
+        <stop offset=".7" stop-color="#4a2a0b"/>
+        <stop offset="1" stop-color="#2e1905"/>
+      </radialGradient>
+      <symbol id="flor" viewBox="-50 -50 100 100"></symbol>
+    </defs>
+  </svg>
+
+  <script>
+    // ==================== 1. DIBUJAR EL GIRASOL (SVG) ====================
+    const SVGNS = "http://www.w3.org/2000/svg";
+    const flor = document.getElementById("flor");
+    const petalo = "M0,-15 C8,-24 8,-38 0,-49 C-8,-38 -8,-24 0,-15 Z";
+    const N = 16;
+
+    function anillo(fill, offset, escala) {
+      for (let i = 0; i < N; i++) {
+        const p = document.createElementNS(SVGNS, "path");
+        p.setAttribute("d", petalo);
+        p.setAttribute("fill", fill);
+        p.setAttribute("transform", `rotate(${i * 360 / N + offset}) scale(${escala})`);
+        flor.appendChild(p);
+      }
+    }
+    anillo("url(#gPetaloAtras)", 360 / N / 2, 0.92); // pétalos de atrás
+    anillo("url(#gPetalo)", 0, 1);                    // pétalos de adelante
+
+    const centro = document.createElementNS(SVGNS, "circle");
+    centro.setAttribute("r", 17);
+    centro.setAttribute("fill", "url(#gCentro)");
+    flor.appendChild(centro);
+
+    // semillas en espiral (como un girasol de verdad)
+    const oro = Math.PI * (3 - Math.sqrt(5));
+    for (let i = 0; i < 110; i++) {
+      const r = 1.55 * Math.sqrt(i), a = i * oro;
+      const s = document.createElementNS(SVGNS, "circle");
+      s.setAttribute("cx", (r * Math.cos(a)).toFixed(2));
+      s.setAttribute("cy", (r * Math.sin(a)).toFixed(2));
+      s.setAttribute("r", 0.75);
+      s.setAttribute("fill", i % 3 ? "#8a5a1c" : "#c08a3a");
+      flor.appendChild(s);
+    }
+
+    // ==================== 2. SEMBRAR EL CAMPO ====================
+    const campo = document.getElementById("campo");
+    const azar = (min, max) => min + Math.random() * (max - min);
+
+    function crearGirasol(x, base, tam, alto, z, retraso, oscuridad) {
+      const g = document.createElement("div");
+      g.className = "girasol";
+      g.style.cssText = `left:${x - tam / 2}px; bottom:${base}px; width:${tam}px; height:${alto}px;
+                         z-index:${z}; animation-delay:${retraso}s; filter:brightness(${oscuridad}) saturate(${oscuridad});`;
+
+      const m = document.createElement("div");
+      m.className = "mece";
+      m.style.setProperty("--dur", azar(2.4, 4.2).toFixed(2) + "s");
+      m.style.setProperty("--delay", (-azar(0, 4)).toFixed(2) + "s");
+      m.style.setProperty("--ang", azar(2, 5).toFixed(1) + "deg");
+
+      const tallo = document.createElement("div");
+      tallo.className = "tallo";
+      tallo.style.width = Math.max(3, tam * 0.08) + "px";
+      tallo.style.height = (alto - tam * 0.45) + "px";
+      m.appendChild(tallo);
+
+      // dos hojas a distintas alturas
+      [[0.35, 1], [0.6, -1]].forEach(([h, lado]) => {
+        const hoja = document.createElement("div");
+        hoja.className = "hoja";
+        const w = tam * 0.38;
+        hoja.style.width = w + "px";
+        hoja.style.height = w + "px";
+        hoja.style.bottom = (alto - tam * 0.45) * h + "px";
+        hoja.style.left = lado > 0 ? `calc(50% + 1px)` : `calc(50% - ${w + 1}px)`;
+        hoja.style.transform = lado > 0 ? "rotate(-10deg)" : "rotate(100deg)";
+        m.appendChild(hoja);
+      });
+
+      const cab = document.createElementNS(SVGNS, "svg");
+      cab.setAttribute("class", "cabeza");
+      cab.setAttribute("width", tam);
+      cab.setAttribute("height", tam);
+      cab.style.setProperty("--giro", azar(-25, 25).toFixed(0) + "deg");
+      const use = document.createElementNS(SVGNS, "use");
+      use.setAttribute("href", "#flor");
+      cab.appendChild(use);
+      m.appendChild(cab);
+
+      g.appendChild(m);
+      campo.appendChild(g);
+    }
+
+    function sembrar() {
+      campo.querySelectorAll(".girasol").forEach(e => e.remove());
+      const W = window.innerWidth, H = window.innerHeight;
+      const baseTam = Math.min(Math.max(W * 0.17, 62), 125);
+
+      // filas de atrás (pequeñas y más claras) hacia adelante (grandes)
+      const filas = [
+        { esc: 0.45, base: H * 0.25, alto: H * 0.10, z: 11, osc: 0.82, sep: 0.55 },
+        { esc: 0.62, base: H * 0.17, alto: H * 0.15, z: 12, osc: 0.88, sep: 0.6 },
+        { esc: 0.80, base: H * 0.09, alto: H * 0.21, z: 13, osc: 0.94, sep: 0.65 },
+        { esc: 1.00, base: -H * 0.01, alto: H * 0.29, z: 14, osc: 1.0, sep: 0.75 },
+      ];
+
+      filas.forEach((f, fi) => {
+        const tam = baseTam * f.esc;
+        const paso = tam * f.sep;
+        for (let x = -tam * 0.3 + azar(0, paso); x < W + tam * 0.3; x += paso * azar(0.8, 1.2)) {
+          const t = tam * azar(0.85, 1.12);
+          const alto = f.alto * azar(0.85, 1.15) + t * 0.5;
+          const retraso = 0.15 + fi * 0.25 + (x / W) * 0.6 + azar(0, 0.2);
+          crearGirasol(x, f.base + azar(-6, 6), t, alto, f.z, retraso, f.osc);
+        }
+      });
+    }
+    sembrar();
+
+    let espera, anchoPrevio = window.innerWidth;
+    window.addEventListener("resize", () => {
+      if (Math.abs(window.innerWidth - anchoPrevio) < 40) return;   // ignora la barra del navegador
+      anchoPrevio = window.innerWidth;
+      clearTimeout(espera); espera = setTimeout(sembrar, 300);
+    });
+
+    // bloquear desplazamiento y zoom en iPhone / Android
+    ["touchmove", "gesturestart", "gesturechange", "dblclick"].forEach(ev =>
+      document.addEventListener(ev, e => e.preventDefault(), { passive: false }));
+
+    // ==================== 3. PÉTALOS CON EL VIENTO ====================
+    const COLORES = ["#ffd23a", "#ff9f1c", "#ff6b6b", "#ffffff", "#7bd389", "#6ec6ff"];
+    function lanzarPetalo(x, y, dx, dy, t, confeti = false) {
+      const p = document.createElement("div");
+      p.className = "petalo-vuela" + (confeti ? " confeti" : "");
+      if (confeti) p.style.setProperty("--c", COLORES[Math.floor(Math.random() * COLORES.length)]);
+      p.style.left = x + "px";
+      p.style.top = y + "px";
+      p.style.setProperty("--dx", dx + "px");
+      p.style.setProperty("--dy", dy + "px");
+      p.style.setProperty("--rot", azar(-720, 720) + "deg");
+      p.style.setProperty("--t", t + "s");
+      document.body.appendChild(p);
+      p.addEventListener("animationend", () => p.remove());
+    }
+
+    setInterval(() => {
+      if (document.hidden) return;
+      const H = window.innerHeight, W = window.innerWidth;
+      lanzarPetalo(-30, azar(H * 0.3, H * 0.75), W + 80, azar(-H * 0.35, H * 0.1), azar(6, 10));
+    }, 900);
+
+    // ==================== 4. AL TOCAR: LLUVIA DE PÉTALOS ====================
+    const pista = document.querySelector(".pista");
+    function estallido(x, y, cantidad, conConfeti) {
+      for (let i = 0; i < cantidad; i++) {
+        const ang = azar(0, Math.PI * 2), dist = azar(80, 220);
+        lanzarPetalo(x - 7, y - 13, Math.cos(ang) * dist, Math.sin(ang) * dist + 120, azar(1.6, 2.6),
+                     conConfeti && i % 2 === 0);
+      }
+    }
+    function vibrar(ms) { if (navigator.vibrate) navigator.vibrate(ms); }
+
+    document.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      pista.style.animation = "none";
+      pista.style.opacity = 0;
+
+      const globo = e.target.closest(".globo");
+      const cabeza = e.target.closest(".cabeza");
+      if (globo) {                                   // 🎈 reventar globo
+        const r = globo.getBoundingClientRect();
+        estallido(r.left + r.width / 2, r.top + r.height / 2, 26, true);
+        globo.remove(); vibrar(40);
+      } else if (cabeza) {                           // 🌻 girasol feliz
+        cabeza.classList.remove("feliz"); void cabeza.offsetWidth; cabeza.classList.add("feliz");
+        estallido(e.clientX, e.clientY, 10, false); vibrar(20);
+      } else {                                       // ✨ lluvia de pétalos
+        estallido(e.clientX, e.clientY, 18, false); vibrar(15);
+      }
+    }, { passive: false });
+
+    // ==================== 5. GLOBOS DE CUMPLEAÑOS ====================
+    const TONOS = [["#ffd23a", "#e9a800"], ["#ff9f1c", "#d97700"], ["#ff7b7b", "#d94848"],
+                   ["#ffffff", "#d9d9d9"], ["#8fd3ff", "#4aa3e0"]];
+    function soltarGlobo() {
+      if (document.hidden || document.querySelectorAll(".globo").length >= 6) return;
+      const g = document.createElement("div");
+      const [c, c2] = TONOS[Math.floor(Math.random() * TONOS.length)];
+      const escala = azar(0.8, 1.15);
+      g.className = "globo";
+      g.style.left = azar(5, 85) + "vw";
+      g.style.width = 54 * escala + "px";
+      g.style.height = 66 * escala + "px";
+      g.style.setProperty("--c", c);
+      g.style.setProperty("--c2", c2);
+      g.style.setProperty("--t", azar(9, 14).toFixed(1) + "s");
+      g.style.setProperty("--vaiven", azar(-30, 30).toFixed(0) + "px");
+      document.body.appendChild(g);
+      g.addEventListener("animationend", (ev) => { if (ev.target === g) g.remove(); });
+    }
+    setTimeout(() => { soltarGlobo(); setInterval(soltarGlobo, 2200); }, 2500);
+
+    // ==================== 6. CONFETI DE BIENVENIDA ====================
+    setTimeout(() => {
+      const W = window.innerWidth;
+      for (let i = 0; i < 60; i++) {
+        setTimeout(() => lanzarPetalo(azar(0, W), -20, azar(-80, 80), window.innerHeight * azar(0.7, 1.1),
+                                      azar(3, 5), true), i * 25);
+      }
+    }, 1800);
+  </script>
+</body>
+</html>
