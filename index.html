@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>🌻 Para Damaris</title>
+  <meta name="theme-color" content="#8fd3f4">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==================== BASE ==================== */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root { --h: 1vh; }
+    @supports (height: 100dvh) { :root { --h: 1dvh; } }
+    html, body {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      overflow: hidden;
+      overscroll-behavior: none;      /* sin rebote ni "jalar para recargar" */
+      touch-action: none;             /* sin desplazar ni hacer zoom con los dedos */
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+    }
+    body {
+      font-family: "Quicksand", system-ui, sans-serif;
+      color: #5a3a12;
+      background: linear-gradient(180deg, #7ec8f0 0%, #b9e3f7 45%, #ffe9c4 78%, #ffd59a 100%);
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    /* ==================== SOL ==================== */
+    .sol {
+      position: absolute; top: calc(6 * var(--h)); right: 8vw;
+      width: 22vmin; height: 22vmin; border-radius: 50%;
+      background: radial-gradient(circle, #fff7c2 0%, #ffe066 45%, #ffc93c 70%, rgba(255,201,60,0) 72%);
+      box-shadow: 0 0 60px 25px rgba(255, 220, 100, .55);
+      z-index: 1;
+    }
+    .sol::before {
+      content: ""; position: absolute; inset: -60%;
+      border-radius: 50%;
+      background: repeating-conic-gradient(rgba(255,236,150,.35) 0deg 6deg, transparent 6deg 18deg);
+      -webkit-mask: radial-gradient(circle, transparent 30%, #000 32%, transparent 70%);
+              mask: radial-gradient(circle, transparent 30%, #000 32%, transparent 70%);
+      animation: girar 40s linear infinite;
+    }
+    @keyframes girar { to { transform: rotate(360deg); } }
+
+    /* ==================== NUBES ==================== */
+    .nube {
+      position: absolute; height: 9vmin; width: 26vmin;
+      background: #fff; border-radius: 999px; opacity: .85;
+      filter: blur(1px); z-index: 2;
+      animation: flotar linear infinite;
+    }
+    .nube::before, .nube::after {
+      content: ""; position: absolute; background: #fff; border-radius: 50%;
+    }
+    .nube::before { width: 11vmin; height: 11vmin; left: 4vmin; top: -5vmin; }
+    .nube::after  { width: 14vmin; height: 14vmin; left: 10vmin; top: -7vmin; }
+    @keyframes flotar { from { transform: translateX(-40vmin); } to { transform: translateX(calc(100vw + 40vmin)); } }
+
+    /* ==================== TARJETA DEL MENSAJE ==================== */
+    .tarjeta {
+      position: absolute; left: 50%; top: calc(max(10px, env(safe-area-inset-top)) + 58px);
+      transform: translateX(-50%);
+      width: min(90vw, 560px);
+      padding: 22px 24px 18px;
+      text-align: center;
+      background: rgba(255, 255, 255, .55);
+      -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+      border: 2px solid rgba(255, 255, 255, .8);
+      border-radius: 26px;
+      box-shadow: 0 10px 30px rgba(120, 80, 0, .18);
+      z-index: 50;
+      opacity: 0;
+      animation: aparecer 1.2s ease-out 1.6s forwards;
+    }
+    @keyframes aparecer {
+      from { opacity: 0; transform: translate(-50%, -20px) scale(.96); }
+      to   { opacity: 1; transform: translate(-50%, 0) scale(1); }
+    }
+    .tarjeta h1 {
+      font-family: "Pacifico", cursive; font-weight: 400;
+      font-size: clamp(2rem, 8vw, 3.2rem); line-height: 1.25;
+      color: #e08a00;
+      text-shadow: 0 2px 0 #fff3c4, 0 4px 12px rgba(224, 138, 0, .35);
+    }
+    .tarjeta .subtitulo { font-weight: 700; font-size: clamp(1rem, 4vw, 1.25rem); margin: 4px 0 10px; color: #8a5a00; }
+    .tarjeta .mensaje   { font-size: clamp(.95rem, 3.6vw, 1.1rem); line-height: 1.55; }
+    .tarjeta .firma     { font-family: "Pacifico", cursive; margin-top: 12px; color: #c27400; font-size: 1.1rem; }
+
+    .pista {
+      position: absolute; left: 50%; bottom: max(calc(2.5 * var(--h)), env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      font-weight: 700; font-size: .9rem; color: #fff;
+      background: rgba(90, 58, 18, .45); padding: 6px 14px; border-radius: 999px;
+      white-space: nowrap;
+      z-index: 60; opacity: 0;
+      animation: aparecerPista 1s ease 4s forwards, latir 2s ease-in-out 5s infinite;
+      transition: opacity .6s;
+    }
+    @keyframes aparecerPista { to { opacity: 1; } }
+    @keyframes latir { 50% { transform: translateX(-50%) scale(1.06); } }
+
+    /* ==================== CAMPO ==================== */
+    #campo { position: absolute; inset: 0; z-index: 10; pointer-events: none; }
+
+    .colina { position: absolute; left: -10%; width: 120%; border-radius: 50% 50% 0 0; }
+    .colina.c1 { bottom: 0; height: calc(34 * var(--h)); background: linear-gradient(#9ccf5b, #6fae3a); }
+    .colina.c2 { bottom: 0; height: calc(24 * var(--h)); background: linear-gradient(#7bbf45, #4e8f2a); }
+    .colina.c3 { bottom: calc(-2 * var(--h)); height: calc(14 * var(--h)); background: linear-gradient(#5aa335, #3b7320); }
+
+    /* Cada girasol = contenedor que crece + contenedor que se mece */
+    .girasol {
+      position: absolute;
+      transform-origin: 50% 100%;
+      animation: crecer 1.4s cubic-bezier(.2, .9, .3, 1.2) both;
+    }
+    @keyframes crecer { from { transform: scaleY(0) scaleX(.6); } to { transform: none; } }
+
+    .mece {
+      position: absolute; inset: 0;
+      transform-origin: 50% 100%;
+      animation: mecer var(--dur, 3s) ease-in-out var(--delay, 0s) infinite alternate;
+      will-change: transform;
+    }
+    @keyframes mecer {
+      from { transform: rotate(calc(var(--ang, 3deg) * -1)); }
+      to   { transform: rotate(var(--ang, 3deg)); }
+    }
+
+    .tallo {
+      position: absolute; left: 50%; bottom: 0;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, #3f7d1f, #6cb33a 50%, #3f7d1f);
+      border-radius: 99px;
+    }
+    .hoja {
+      position: absolute;
+      background: linear-gradient(135deg, #7cc443, #3c7a1e);
+      border-radius: 0 100% 0 100%;
+    }
+    .cabeza {
+      position: absolute; left: 50%; top: 0;
+      transform: translateX(-50%) rotate(var(--giro, 0deg));
+      overflow: visible;
+      filter: drop-shadow(0 3px 3px rgba(90, 50, 0, .25));
+    }
+
+    /* ==================== PÉTALOS VOLANDO ==================== */
+    .petalo-vuela {
+      position: absolute; z-index: 40; pointer-events: none;
+      width: 14px; height: 26px;
+      background: linear-gradient(#ffd23a, #f4a300);
+      border-radius: 50% 50% 50% 50% / 80% 80% 20% 20%;
+      animation: volar var(--t, 7s) linear forwards;
+    }
+    @keyframes volar {
+      0%   { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+      10%  { opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)); opacity: 0; }
+    }
+
+    .confeti { width: 8px; height: 12px; border-radius: 2px; background: var(--c); }
+
+    /* ==================== GLOBOS ==================== */
+    .globo {
+      position: absolute; bottom: -120px; z-index: 30;
+      width: 54px; height: 66px;
+      border-radius: 50% 50% 48% 48% / 55% 55% 45% 45%;
+      background: radial-gradient(circle at 32% 28%, rgba(255,255,255,.75) 0 8%, var(--c) 30%, var(--c2) 100%);
+      box-shadow: inset -6px -8px 14px rgba(0,0,0,.12);
+      animation: subir var(--t) linear forwards;
+      cursor: pointer;
+    }
+    .globo::before {   /* nudito */
+      content: ""; position: absolute; left: 50%; bottom: -6px; transform: translateX(-50%);
+      border: 6px solid transparent; border-bottom-color: var(--c2); border-top: 0;
+    }
+    .globo::after {    /* hilo */
+      content: ""; position: absolute; left: 50%; top: 100%; width: 1.5px; height: 70px;
+      background: rgba(120, 90, 40, .55); transform-origin: top;
+      animation: hilo 1.6s ease-in-out infinite alternate;
+    }
+    @keyframes subir {
+      0%   { transform: translate(0, 0) rotate(-4deg); }
+      25%  { transform: translate(var(--vaiven), calc(-30 * var(--h))) rotate(4deg); }
+      50%  { transform: translate(0, calc(-60 * var(--h))) rotate(-4deg); }
+      75%  { transform: translate(var(--vaiven), calc(-90 * var(--h))) rotate(4deg); }
+      100% { transform: translate(0, calc(-120 * var(--h) - 200px)) rotate(-4deg); }
+    }
+    @keyframes hilo { from { transform: rotate(-8deg); } to { transform: rotate(8deg); } }
+
+    /* girasol tocado: salta y gira */
+    .cabeza { pointer-events: auto; cursor: pointer; }
+    .cabeza.feliz { animation: feliz .9s cubic-bezier(.3, 1.6, .5, 1); }
+    @keyframes feliz {
+      0%   { transform: translateX(-50%) rotate(var(--giro)) scale(1); }
+      40%  { transform: translateX(-50%) translateY(-12%) rotate(calc(var(--giro) + 200deg)) scale(1.25); }
+      100% { transform: translateX(-50%) rotate(calc(var(--giro) + 360deg)) scale(1); }
+    }
+
+    /* ==================== BOTÓN DEL MINIJUEGO ==================== */
+    .btn-jugar {
+      margin-top: 14px; border: 0; cursor: pointer;
+      font: 700 1rem "Quicksand", system-ui, sans-serif; color: #fff;
+      background: linear-gradient(#f7a823, #e08a00);
+      padding: 10px 22px; border-radius: 999px;
+      box-shadow: 0 5px 14px rgba(160, 90, 0, .35), inset 0 -3px 0 rgba(0,0,0,.12);
+      animation: latir2 1.8s ease-in-out infinite;
+    }
+    @keyframes latir2 { 50% { transform: scale(1.06); } }
+
+    /* ==================== MINIJUEGO ==================== */
+    #juego {
+      position: absolute; inset: 0; z-index: 200;
+      background: linear-gradient(180deg, #7ec8f0 0%, #c9ecfb 55%, #9ccf5b 55.2%, #5aa335 100%);
+      display: none;
+    }
+    #juego.abierto { display: block; animation: entrarJuego .45s ease-out; }
+    @keyframes entrarJuego { from { opacity: 0; transform: scale(1.04); } }
+    #lienzo { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+
+    .hud {
+      position: absolute; left: 0; right: 0; top: max(10px, env(safe-area-inset-top));
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0 12px; pointer-events: none;
+      font: 700 1.1rem "Quicksand", system-ui, sans-serif; color: #5a3a12;
+    }
+    .hud > div {
+      background: rgba(255,255,255,.7); padding: 6px 12px; border-radius: 999px;
+      box-shadow: 0 3px 10px rgba(0,0,0,.08);
+    }
+    .hud .cerrar { pointer-events: auto; cursor: pointer; border: 0; font: inherit; color: inherit;
+                   background: rgba(255,255,255,.7); padding: 6px 12px; border-radius: 999px; }
+
+    .panel {
+      position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+      width: min(86vw, 380px); padding: 24px 22px 20px; text-align: center;
+      background: rgba(255,255,255,.88); border-radius: 26px;
+      box-shadow: 0 12px 34px rgba(90, 60, 0, .25);
+      font-family: "Quicksand", system-ui, sans-serif; color: #5a3a12;
+    }
+    .panel[hidden] { display: none; }
+    .panel h2 { font-family: "Pacifico", cursive; font-weight: 400; color: #e08a00; font-size: 1.9rem; line-height: 1.2; }
+    .panel p  { margin: 10px 0; line-height: 1.5; }
+    .panel .grande { font-size: 2.6rem; font-weight: 700; color: #c27400; margin: 4px 0; }
+    .panel .botones { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
+    .panel button {
+      border: 0; cursor: pointer; font: 700 1rem "Quicksand", system-ui, sans-serif;
+      padding: 10px 20px; border-radius: 999px; color: #fff;
+      background: linear-gradient(#f7a823, #e08a00); box-shadow: 0 4px 12px rgba(160, 90, 0, .3);
+    }
+    .panel button.sec { background: #fff; color: #c27400; box-shadow: inset 0 0 0 2px #f2b443; }
+    .leyenda { display: flex; justify-content: center; gap: 14px; font-size: .9rem; margin: 6px 0 2px; }
+
+    /* ==================== BOTÓN DE PERFIL ==================== */
+    #btnPerfil {
+      position: absolute; z-index: 70; cursor: pointer;
+      top: max(10px, env(safe-area-inset-top)); left: 12px;
+      display: flex; align-items: center; gap: 8px;
+      padding: 4px 14px 4px 4px; border-radius: 999px;
+      border: 2px solid rgba(255,255,255,.85);
+      background: rgba(255,255,255,.6);
+      -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+      box-shadow: 0 4px 12px rgba(120, 80, 0, .2);
+      font: 700 .95rem "Quicksand", system-ui, sans-serif; color: #5a3a12;
+    }
+    #btnPerfil .ava { width: 38px; height: 38px; border-radius: 50%; background: #fff3c4;
+                      display: grid; place-items: center; font-size: 22px; }
+
+    /* ==================== VENTANA DE PERFIL ==================== */
+    #perfil {
+      position: absolute; inset: 0; z-index: 150;
+      background: rgba(60, 35, 0, .35);
+      display: none; align-items: flex-end; justify-content: center;
+    }
+    #perfil.abierto { display: flex; animation: aparecerFondo .25s ease-out; }
+    @keyframes aparecerFondo { from { opacity: 0; } }
+    .hoja-perfil {
+      width: min(100vw, 520px); max-height: calc(88 * var(--h));
+      display: flex; flex-direction: column;
+      background: #fffaf0; border-radius: 26px 26px 0 0;
+      box-shadow: 0 -10px 30px rgba(90, 60, 0, .25);
+      padding: 10px 16px max(16px, env(safe-area-inset-bottom));
+      font-family: "Quicksand", system-ui, sans-serif; color: #5a3a12;
+      animation: subirHoja .35s cubic-bezier(.2, .9, .3, 1);
+    }
+    @keyframes subirHoja { from { transform: translateY(100%); } }
+    .agarre { width: 44px; height: 5px; border-radius: 9px; background: #e7d3a8; margin: 0 auto 10px; }
+    .cabecera-perfil { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .cabecera-perfil .ava-grande { width: 62px; height: 62px; border-radius: 50%; background: #fff0b8;
+                                   display: grid; place-items: center; font-size: 36px; flex: none;
+                                   box-shadow: inset 0 0 0 3px #ffd36b; }
+    .cabecera-perfil .info { flex: 1; min-width: 0; }
+    .cabecera-perfil h3 { font-family: "Pacifico", cursive; font-weight: 400; font-size: 1.5rem; color: #e08a00;
+                          white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cabecera-perfil small { font-weight: 700; color: #a27a3c; }
+    .cerrar-perfil { border: 0; background: #f3e6c8; color: #8a5a00; width: 36px; height: 36px; border-radius: 50%;
+                     font-size: 1rem; cursor: pointer; flex: none; }
+
+    .pestanas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
+    .pestanas button {
+      border: 0; cursor: pointer; padding: 8px 2px; border-radius: 14px;
+      font: 700 .8rem "Quicksand", system-ui, sans-serif; color: #8a5a00; background: #f6ecd6;
+    }
+    .pestanas button span { display: block; font-size: 1.2rem; }
+    .pestanas button.activa { background: #ffcf4a; color: #5a3a12; box-shadow: 0 3px 8px rgba(200, 130, 0, .3); }
+
+    .desplazable { overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; -webkit-overflow-scrolling: touch; }
+    .seccion[hidden] { display: none; }
+    .seccion h4 { margin: 4px 0 8px; font-size: 1rem; }
+
+    .campo-nombre {
+      width: 100%; padding: 12px 14px; border-radius: 14px; border: 2px solid #f2d48a;
+      font: 700 16px "Quicksand", system-ui, sans-serif; color: #5a3a12; background: #fff;
+      -webkit-user-select: text; user-select: text; outline: none;
+    }
+    .campo-nombre:focus { border-color: #e08a00; }
+    .avatares { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 6px; }
+    .avatares button {
+      aspect-ratio: 1; border: 0; border-radius: 16px; background: #fff; font-size: 1.6rem; cursor: pointer;
+      box-shadow: inset 0 0 0 2px #f3e3bf;
+    }
+    .avatares button.elegido { background: #fff0b8; box-shadow: inset 0 0 0 3px #e08a00; }
+
+    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .stat { background: #fff; border-radius: 16px; padding: 12px; text-align: center; box-shadow: inset 0 0 0 2px #f3e3bf; }
+    .stat b { display: block; font-size: 1.6rem; color: #c27400; }
+    .stat span { font-size: .82rem; font-weight: 700; color: #a27a3c; }
+
+    .logros { display: flex; flex-direction: column; gap: 8px; }
+    .logro { display: flex; align-items: center; gap: 12px; background: #fff; border-radius: 16px; padding: 10px 12px;
+             box-shadow: inset 0 0 0 2px #f3e3bf; }
+    .logro .icono { font-size: 1.8rem; width: 44px; height: 44px; display: grid; place-items: center;
+                    border-radius: 50%; background: #fff0b8; flex: none; }
+    .logro.bloqueado .icono { filter: grayscale(1); opacity: .45; background: #eee; }
+    .logro .txt { flex: 1; min-width: 0; }
+    .logro .txt b { display: block; font-size: .95rem; }
+    .logro .txt span { font-size: .8rem; color: #a27a3c; }
+    .barra { height: 6px; background: #f1e4c6; border-radius: 9px; margin-top: 5px; overflow: hidden; }
+    .barra i { display: block; height: 100%; background: linear-gradient(90deg, #ffcf4a, #e08a00); border-radius: 9px; }
+    .logro .ok { font-size: 1.1rem; }
+    .resumen-logros { font-weight: 700; color: #a27a3c; margin-bottom: 8px; }
+
+    .temas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .temas button {
+      border: 0; cursor: pointer; border-radius: 18px; padding: 0 0 10px; overflow: hidden;
+      font: 700 .9rem "Quicksand", system-ui, sans-serif; color: #5a3a12; background: #fff;
+      box-shadow: inset 0 0 0 2px #f3e3bf;
+    }
+    .temas button .muestra { height: 70px; margin-bottom: 8px; display: grid; place-items: center; font-size: 1.6rem; }
+    .temas button.elegido { box-shadow: inset 0 0 0 3px #e08a00; }
+    .borrar { margin-top: 18px; width: 100%; border: 0; background: none; color: #b0763a; text-decoration: underline;
+              font: 600 .85rem "Quicksand", system-ui, sans-serif; cursor: pointer; padding: 8px; }
+
+    /* ==================== AVISO DE LOGRO ==================== */
+    #aviso {
+      position: absolute; left: 50%; top: max(12px, env(safe-area-inset-top)); z-index: 300;
+      transform: translate(-50%, -150%);
+      display: flex; align-items: center; gap: 10px;
+      background: #fffaf0; padding: 10px 16px 10px 10px; border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(90, 60, 0, .3);
+      font: 700 .9rem "Quicksand", system-ui, sans-serif; color: #5a3a12;
+      transition: transform .5s cubic-bezier(.2, 1.4, .4, 1); pointer-events: none; white-space: nowrap;
+    }
+    #aviso.visible { transform: translate(-50%, 0); }
+    #aviso .icono { font-size: 1.6rem; width: 40px; height: 40px; border-radius: 50%; background: #ffcf4a;
+                    display: grid; place-items: center; }
+    #aviso small { display: block; font-size: .72rem; color: #c27400; text-transform: uppercase; letter-spacing: .05em; }
+
+    /* ==================== TEMAS ==================== */
+    .velo { position: absolute; inset: 0; z-index: 20; pointer-events: none; opacity: 0; transition: opacity 1.2s, background 1.2s; }
+    .estrellas {
+      position: absolute; inset: 0 0 45% 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity 1.2s;
+      background-image:
+        radial-gradient(1.5px 1.5px at 10% 20%, #fff 50%, transparent 51%),
+        radial-gradient(1px 1px at 25% 60%, #fff 50%, transparent 51%),
+        radial-gradient(2px 2px at 40% 30%, #fffbe0 50%, transparent 51%),
+        radial-gradient(1px 1px at 55% 75%, #fff 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 70% 15%, #fff 50%, transparent 51%),
+        radial-gradient(1px 1px at 85% 50%, #fff 50%, transparent 51%),
+        radial-gradient(2px 2px at 92% 80%, #fffbe0 50%, transparent 51%),
+        radial-gradient(1px 1px at 5% 85%, #fff 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 33% 8%, #fff 50%, transparent 51%),
+        radial-gradient(1px 1px at 63% 45%, #fff 50%, transparent 51%);
+      background-size: 220px 220px;
+      animation: titilar 3s ease-in-out infinite alternate;
+    }
+    @keyframes titilar { from { filter: brightness(.6); } to { filter: brightness(1.3); } }
+    body, .sol, .nube { transition: background 1.2s, box-shadow 1.2s, opacity 1.2s, top 1.2s; }
+
+    body.tema-atardecer { background: linear-gradient(180deg, #ff8f70 0%, #ffb88a 35%, #ffd9a0 70%, #ffc670 100%); }
+    .tema-atardecer .sol {
+      top: calc(26 * var(--h));
+      background: radial-gradient(circle, #fff1c9 0%, #ffb347 45%, #ff7b39 70%, rgba(255,123,57,0) 72%);
+      box-shadow: 0 0 70px 30px rgba(255, 140, 60, .55);
+    }
+    .tema-atardecer .nube { opacity: .55; }
+    .tema-atardecer .velo { opacity: 1; background: linear-gradient(transparent 40%, rgba(255, 110, 40, .16)); }
+
+    body.tema-noche { background: linear-gradient(180deg, #081633 0%, #18295a 50%, #2e3570 80%, #3b3b75 100%); }
+    .tema-noche .sol {
+      background: radial-gradient(circle at 40% 40%, #fffdf0 0%, #f1edd2 60%, #d9d4b0 70%, rgba(217,212,176,0) 72%);
+      box-shadow: 0 0 50px 15px rgba(230, 230, 200, .35);
+    }
+    .tema-noche .sol::before { opacity: 0; }
+    .tema-noche .nube { opacity: .12; }
+    .tema-noche .estrellas { opacity: 1; }
+    .tema-noche .velo { opacity: 1; background: linear-gradient(rgba(10, 20, 60, .15), rgba(10, 20, 70, .5)); }
+    .tema-noche .pista { background: rgba(255, 255, 255, .25); }
+    .tema-noche .tarjeta { background: rgba(255, 250, 236, .95); }
+    .tema-atardecer .tarjeta { background: rgba(255, 250, 240, .7); }
+
+    .luciernaga {
+      position: absolute; z-index: 25; width: 6px; height: 6px; border-radius: 50%; pointer-events: none;
+      background: #fff6a0; box-shadow: 0 0 10px 4px rgba(255, 240, 120, .8);
+      animation: luciernaga var(--t) ease-in-out infinite alternate, brillo 1.8s ease-in-out infinite alternate;
+    }
+    @keyframes luciernaga { to { transform: translate(var(--dx), var(--dy)); } }
+    @keyframes brillo { from { opacity: .15; } to { opacity: 1; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mece, .sol::before, .nube { animation: none !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="estrellas"></div>
+  <div class="sol"></div>
+  <div class="nube" style="top: calc(14 * var(--h)); animation-duration: 70s; animation-delay: -10s;"></div>
+  <div class="nube" style="top: calc(26 * var(--h)); animation-duration: 95s; animation-delay: -50s; transform: scale(.7);"></div>
+
+  <!-- ============================================================
+       ✏️  EDITA AQUÍ TU MENSAJE
+       Cambia solo el texto que está entre las etiquetas.
+       ============================================================ -->
+  <header class="tarjeta">
+    <h1>¡Feliz cumpleaños, Damaris!</h1>
+    <p class="subtitulo">🎂 Este campo de girasoles es para&nbsp;ti&nbsp;🌻</p>
+    <p class="mensaje">
+      Que este nuevo año te encuentre como a los girasoles: siempre mirando hacia la luz.
+      Te mereces todo lo bonito que te está pasando y mucho más.
+      ¡Que tengas un día increíble!
+    </p>
+    <p class="firma">Con cariño, Isaias</p>
+    <button class="btn-jugar" id="btnJugar">🎮 Jugar: Atrapa los girasoles</button>
+  </header>
+  <!-- ============================================================ -->
+
+  <div id="campo">
+    <div class="colina c1"></div>
+    <div class="colina c2"></div>
+    <div class="colina c3"></div>
+  </div>
+
+  <div class="velo"></div>
+
+  <button id="btnPerfil" aria-label="Abrir perfil"><span class="ava" id="perfilAvaMini">🌻</span><span id="perfilNombreMini">Damaris</span></button>
+
+  <div id="aviso"><span class="icono" id="avisoIcono">🏅</span><div><small>Logro desbloqueado</small><span id="avisoTexto"></span></div></div>
+
+  <!-- ==================== PERFIL ==================== -->
+  <div id="perfil">
+    <div class="hoja-perfil">
+      <div class="agarre"></div>
+      <div class="cabecera-perfil">
+        <div class="ava-grande" id="perfilAva">🌻</div>
+        <div class="info">
+          <h3 id="perfilNombre">Damaris</h3>
+          <small id="perfilNivel">Semillita 🌱</small>
+        </div>
+        <button class="cerrar-perfil" id="btnCerrarPerfil" aria-label="Cerrar">✕</button>
+      </div>
+
+      <div class="pestanas">
+        <button data-tab="yo" class="activa"><span>👤</span>Perfil</button>
+        <button data-tab="stats"><span>📊</span>Estadísticas</button>
+        <button data-tab="logros"><span>🏅</span>Logros</button>
+        <button data-tab="tema"><span>🎨</span>Tema</button>
+      </div>
+
+      <div class="desplazable">
+        <section class="seccion" data-sec="yo">
+          <h4>Tu nombre</h4>
+          <input class="campo-nombre" id="campoNombre" maxlength="18" autocomplete="off" placeholder="Escribe tu nombre">
+          <h4 style="margin-top:14px">Elige tu avatar</h4>
+          <div class="avatares" id="avatares"></div>
+        </section>
+
+        <section class="seccion" data-sec="stats" hidden>
+          <div class="stats" id="stats"></div>
+        </section>
+
+        <section class="seccion" data-sec="logros" hidden>
+          <p class="resumen-logros" id="resumenLogros"></p>
+          <div class="logros" id="listaLogros"></div>
+        </section>
+
+        <section class="seccion" data-sec="tema" hidden>
+          <h4>¿Cómo quieres ver tu campo?</h4>
+          <div class="temas" id="temas">
+            <button data-tema="dia"><div class="muestra" style="background:linear-gradient(#7ec8f0,#ffe9c4)">☀️</div>Día</button>
+            <button data-tema="atardecer"><div class="muestra" style="background:linear-gradient(#ff8f70,#ffd9a0)">🌇</div>Atardecer</button>
+            <button data-tema="noche"><div class="muestra" style="background:linear-gradient(#081633,#2e3570)">🌙</div>Noche</button>
+          </div>
+          <button class="borrar" id="btnBorrar">Borrar mi progreso</button>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <p class="pista">Toca los globos 🎈 y los girasoles 🌻</p>
+
+  <!-- ==================== MINIJUEGO ==================== -->
+  <div id="juego">
+    <canvas id="lienzo"></canvas>
+    <div class="hud">
+      <div id="hudPuntos">🌻 0</div>
+      <div id="hudVidas">❤️❤️❤️</div>
+      <button class="cerrar" id="btnCerrar">✕</button>
+    </div>
+
+    <div class="panel" id="panelInicio">
+      <h2>Atrapa los girasoles</h2>
+      <p>Mueve la canasta con el dedo 👆 y atrapa todos los girasoles que puedas.</p>
+      <div class="leyenda"><span>🌻 +1</span><span>🌟 +5</span><span>🌧️ pierdes una vida</span></div>
+      <p id="recordInicio"></p>
+      <div class="botones"><button id="btnEmpezar">¡Empezar!</button></div>
+    </div>
+
+    <div class="panel" id="panelFin" hidden>
+      <h2 id="finTitulo">¡Bien hecho!</h2>
+      <p>Atrapaste</p>
+      <div class="grande" id="finPuntos">0</div>
+      <p id="finMensaje"></p>
+      <div class="botones">
+        <button id="btnOtraVez">Jugar otra vez</button>
+        <button class="sec" id="btnVolver">Volver al campo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dibujo del girasol (se genera una vez y se reutiliza en todas las flores) -->
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <linearGradient id="gPetalo" x1="0" y1="1" x2="0" y2="0">
+        <stop offset="0" stop-color="#f6a400"/>
+        <stop offset="1" stop-color="#ffd83a"/>
+      </linearGradient>
+      <linearGradient id="gPetaloAtras" x1="0" y1="1" x2="0" y2="0">
+        <stop offset="0" stop-color="#d98200"/>
+        <stop offset="1" stop-color="#f7b500"/>
+      </linearGradient>
+      <radialGradient id="gCentro">
+        <stop offset="0" stop-color="#6b3f12"/>
+        <stop offset=".7" stop-color="#4a2a0b"/>
+        <stop offset="1" stop-color="#2e1905"/>
+      </radialGradient>
+      <symbol id="flor" viewBox="-50 -50 100 100"></symbol>
+    </defs>
+  </svg>
+
+  <script>
+    // ==================== 1. DIBUJAR EL GIRASOL (SVG) ====================
+    const SVGNS = "http://www.w3.org/2000/svg";
+    const flor = document.getElementById("flor");
+    const petalo = "M0,-15 C8,-24 8,-38 0,-49 C-8,-38 -8,-24 0,-15 Z";
+    const N = 16;
+
+    function anillo(fill, offset, escala) {
+      for (let i = 0; i < N; i++) {
+        const p = document.createElementNS(SVGNS, "path");
+        p.setAttribute("d", petalo);
+        p.setAttribute("fill", fill);
+        p.setAttribute("transform", `rotate(${i * 360 / N + offset}) scale(${escala})`);
+        flor.appendChild(p);
+      }
+    }
+    anillo("url(#gPetaloAtras)", 360 / N / 2, 0.92); // pétalos de atrás
+    anillo("url(#gPetalo)", 0, 1);                    // pétalos de adelante
+
+    const centro = document.createElementNS(SVGNS, "circle");
+    centro.setAttribute("r", 17);
+    centro.setAttribute("fill", "url(#gCentro)");
+    flor.appendChild(centro);
+
+    // semillas en espiral (como un girasol de verdad)
+    const oro = Math.PI * (3 - Math.sqrt(5));
+    for (let i = 0; i < 110; i++) {
+      const r = 1.55 * Math.sqrt(i), a = i * oro;
+      const s = document.createElementNS(SVGNS, "circle");
+      s.setAttribute("cx", (r * Math.cos(a)).toFixed(2));
+      s.setAttribute("cy", (r * Math.sin(a)).toFixed(2));
+      s.setAttribute("r", 0.75);
+      s.setAttribute("fill", i % 3 ? "#8a5a1c" : "#c08a3a");
+      flor.appendChild(s);
+    }
+
+    // ==================== 2. SEMBRAR EL CAMPO ====================
+    const campo = document.getElementById("campo");
+    const azar = (min, max) => min + Math.random() * (max - min);
+
+    function crearGirasol(x, base, tam, alto, z, retraso, oscuridad) {
+      const g = document.createElement("div");
+      g.className = "girasol";
+      g.style.cssText = `left:${x - tam / 2}px; bottom:${base}px; width:${tam}px; height:${alto}px;
+                         z-index:${z}; animation-delay:${retraso}s; filter:brightness(${oscuridad}) saturate(${oscuridad});`;
+
+      const m = document.createElement("div");
+      m.className = "mece";
+      m.style.setProperty("--dur", azar(2.4, 4.2).toFixed(2) + "s");
+      m.style.setProperty("--delay", (-azar(0, 4)).toFixed(2) + "s");
+      m.style.setProperty("--ang", azar(2, 5).toFixed(1) + "deg");
+
+      const tallo = document.createElement("div");
+      tallo.className = "tallo";
+      tallo.style.width = Math.max(3, tam * 0.08) + "px";
+      tallo.style.height = (alto - tam * 0.45) + "px";
+      m.appendChild(tallo);
+
+      // dos hojas a distintas alturas
+      [[0.35, 1], [0.6, -1]].forEach(([h, lado]) => {
+        const hoja = document.createElement("div");
+        hoja.className = "hoja";
+        const w = tam * 0.38;
+        hoja.style.width = w + "px";
+        hoja.style.height = w + "px";
+        hoja.style.bottom = (alto - tam * 0.45) * h + "px";
+        hoja.style.left = lado > 0 ? `calc(50% + 1px)` : `calc(50% - ${w + 1}px)`;
+        hoja.style.transform = lado > 0 ? "rotate(-10deg)" : "rotate(100deg)";
+        m.appendChild(hoja);
+      });
+
+      const cab = document.createElementNS(SVGNS, "svg");
+      cab.setAttribute("class", "cabeza");
+      cab.setAttribute("width", tam);
+      cab.setAttribute("height", tam);
+      cab.style.setProperty("--giro", azar(-25, 25).toFixed(0) + "deg");
+      const use = document.createElementNS(SVGNS, "use");
+      use.setAttribute("href", "#flor");
+      cab.appendChild(use);
+      m.appendChild(cab);
+
+      g.appendChild(m);
+      campo.appendChild(g);
+    }
+
+    function sembrar() {
+      campo.querySelectorAll(".girasol").forEach(e => e.remove());
+      const W = window.innerWidth, H = window.innerHeight;
+      const baseTam = Math.min(Math.max(W * 0.17, 62), 125);
+
+      // filas de atrás (pequeñas y más claras) hacia adelante (grandes)
+      const filas = [
+        { esc: 0.45, base: H * 0.25, alto: H * 0.10, z: 11, osc: 0.82, sep: 0.55 },
+        { esc: 0.62, base: H * 0.17, alto: H * 0.15, z: 12, osc: 0.88, sep: 0.6 },
+        { esc: 0.80, base: H * 0.09, alto: H * 0.21, z: 13, osc: 0.94, sep: 0.65 },
+        { esc: 1.00, base: -H * 0.01, alto: H * 0.29, z: 14, osc: 1.0, sep: 0.75 },
+      ];
+
+      filas.forEach((f, fi) => {
+        const tam = baseTam * f.esc;
+        const paso = tam * f.sep;
+        for (let x = -tam * 0.3 + azar(0, paso); x < W + tam * 0.3; x += paso * azar(0.8, 1.2)) {
+          const t = tam * azar(0.85, 1.12);
+          const alto = f.alto * azar(0.85, 1.15) + t * 0.5;
+          const retraso = 0.15 + fi * 0.25 + (x / W) * 0.6 + azar(0, 0.2);
+          crearGirasol(x, f.base + azar(-6, 6), t, alto, f.z, retraso, f.osc);
+        }
+      });
+    }
+    sembrar();
+
+    let espera, anchoPrevio = window.innerWidth;
+    window.addEventListener("resize", () => {
+      if (Math.abs(window.innerWidth - anchoPrevio) < 40) return;   // ignora la barra del navegador
+      anchoPrevio = window.innerWidth;
+      clearTimeout(espera); espera = setTimeout(sembrar, 300);
+    });
+
+    // bloquear desplazamiento y zoom en iPhone / Android
+    ["touchmove", "gesturestart", "gesturechange", "dblclick"].forEach(ev =>
+      document.addEventListener(ev, e => {
+        if (ev === "touchmove" && e.target.closest(".desplazable")) return;   // dejar deslizar la lista del perfil
+        e.preventDefault();
+      }, { passive: false }));
+
+    // ==================== 3. PÉTALOS CON EL VIENTO ====================
+    const COLORES = ["#ffd23a", "#ff9f1c", "#ff6b6b", "#ffffff", "#7bd389", "#6ec6ff"];
+    function lanzarPetalo(x, y, dx, dy, t, confeti = false) {
+      const p = document.createElement("div");
+      p.className = "petalo-vuela" + (confeti ? " confeti" : "");
+      if (confeti) p.style.setProperty("--c", COLORES[Math.floor(Math.random() * COLORES.length)]);
+      p.style.left = x + "px";
+      p.style.top = y + "px";
+      p.style.setProperty("--dx", dx + "px");
+      p.style.setProperty("--dy", dy + "px");
+      p.style.setProperty("--rot", azar(-720, 720) + "deg");
+      p.style.setProperty("--t", t + "s");
+      document.body.appendChild(p);
+      p.addEventListener("animationend", () => p.remove());
+    }
+
+    setInterval(() => {
+      if (document.hidden) return;
+      const H = window.innerHeight, W = window.innerWidth;
+      lanzarPetalo(-30, azar(H * 0.3, H * 0.75), W + 80, azar(-H * 0.35, H * 0.1), azar(6, 10));
+    }, 900);
+
+    // ==================== 4. AL TOCAR: LLUVIA DE PÉTALOS ====================
+    const pista = document.querySelector(".pista");
+    function estallido(x, y, cantidad, conConfeti) {
+      for (let i = 0; i < cantidad; i++) {
+        const ang = azar(0, Math.PI * 2), dist = azar(80, 220);
+        lanzarPetalo(x - 7, y - 13, Math.cos(ang) * dist, Math.sin(ang) * dist + 120, azar(1.6, 2.6),
+                     conConfeti && i % 2 === 0);
+      }
+    }
+    function vibrar(ms) { if (navigator.vibrate) navigator.vibrate(ms); }
+
+    document.addEventListener("pointerdown", (e) => {
+      if (juegoAbierto || perfilAbierto || e.target.closest("#btnJugar, #btnPerfil, #perfil")) return;
+      e.preventDefault();
+      pista.style.animation = "none";
+      pista.style.opacity = 0;
+
+      const globo = e.target.closest(".globo");
+      const cabeza = e.target.closest(".cabeza");
+      if (globo) {                                   // 🎈 reventar globo
+        const r = globo.getBoundingClientRect();
+        estallido(r.left + r.width / 2, r.top + r.height / 2, 26, true);
+        globo.remove(); vibrar(40);
+        perfil.globos++; guardarPerfil(); revisarLogros();
+      } else if (cabeza) {                           // 🌻 girasol feliz
+        cabeza.classList.remove("feliz"); void cabeza.offsetWidth; cabeza.classList.add("feliz");
+        estallido(e.clientX, e.clientY, 10, false); vibrar(20);
+        perfil.toquesFlores++; guardarPerfil(); revisarLogros();
+      } else {                                       // ✨ lluvia de pétalos
+        estallido(e.clientX, e.clientY, 18, false); vibrar(15);
+      }
+    }, { passive: false });
+
+    // ==================== 5. GLOBOS DE CUMPLEAÑOS ====================
+    const TONOS = [["#ffd23a", "#e9a800"], ["#ff9f1c", "#d97700"], ["#ff7b7b", "#d94848"],
+                   ["#ffffff", "#d9d9d9"], ["#8fd3ff", "#4aa3e0"]];
+    function soltarGlobo() {
+      if (document.hidden || document.querySelectorAll(".globo").length >= 6) return;
+      const g = document.createElement("div");
+      const [c, c2] = TONOS[Math.floor(Math.random() * TONOS.length)];
+      const escala = azar(0.8, 1.15);
+      g.className = "globo";
+      g.style.left = azar(5, 85) + "vw";
+      g.style.width = 54 * escala + "px";
+      g.style.height = 66 * escala + "px";
+      g.style.setProperty("--c", c);
+      g.style.setProperty("--c2", c2);
+      g.style.setProperty("--t", azar(9, 14).toFixed(1) + "s");
+      g.style.setProperty("--vaiven", azar(-30, 30).toFixed(0) + "px");
+      document.body.appendChild(g);
+      g.addEventListener("animationend", (ev) => { if (ev.target === g) g.remove(); });
+    }
+    setTimeout(() => { soltarGlobo(); setInterval(soltarGlobo, 2200); }, 2500);
+
+    // ==================== 6. CONFETI DE BIENVENIDA ====================
+    setTimeout(() => {
+      const W = window.innerWidth;
+      for (let i = 0; i < 60; i++) {
+        setTimeout(() => lanzarPetalo(azar(0, W), -20, azar(-80, 80), window.innerHeight * azar(0.7, 1.1),
+                                      azar(3, 5), true), i * 25);
+      }
+    }, 1800);
+
+    // ==================== 7. MINIJUEGO: ATRAPA LOS GIRASOLES ====================
+    let juegoAbierto = false;
+    const capaJuego = document.getElementById("juego");
+    const lienzo = document.getElementById("lienzo");
+    const ctx = lienzo.getContext("2d");
+    const hudPuntos = document.getElementById("hudPuntos");
+    const hudVidas = document.getElementById("hudVidas");
+    const panelInicio = document.getElementById("panelInicio");
+    const panelFin = document.getElementById("panelFin");
+
+    let AN = 0, AL = 0, DPR = 1;
+    let canasta, objetos, efectos, puntos, vidas, tiempo, ultimo, siguiente, jugando = false, anim = 0;
+
+    function leerRecord() { return perfil.record; }
+    function guardarRecord(n) { perfil.record = n; guardarPerfil(); }
+
+    function ajustarLienzo() {
+      DPR = Math.min(window.devicePixelRatio || 1, 2);
+      AN = capaJuego.clientWidth; AL = capaJuego.clientHeight;
+      lienzo.width = AN * DPR; lienzo.height = AL * DPR;
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      if (canasta) { canasta.y = AL - Math.max(70, AL * 0.11); canasta.x = Math.min(canasta.x, AN); }
+    }
+    window.addEventListener("resize", () => { if (juegoAbierto) ajustarLienzo(); });
+
+    // ---- dibujos ----
+    function dibujarGirasol(x, y, r, giro, dorado) {
+      ctx.save(); ctx.translate(x, y); ctx.rotate(giro);
+      for (let capa = 0; capa < 2; capa++) {
+        ctx.fillStyle = dorado ? (capa ? "#fff3a0" : "#ffcc00") : (capa ? "#ffd23a" : "#e99a00");
+        for (let i = 0; i < 14; i++) {
+          ctx.save(); ctx.rotate(i * Math.PI * 2 / 14 + capa * Math.PI / 14);
+          ctx.beginPath();
+          ctx.moveTo(0, -r * 0.35);
+          ctx.quadraticCurveTo(r * 0.22, -r * 0.7, 0, -r * (capa ? 1 : 0.95));
+          ctx.quadraticCurveTo(-r * 0.22, -r * 0.7, 0, -r * 0.35);
+          ctx.fill(); ctx.restore();
+        }
+      }
+      const g = ctx.createRadialGradient(0, 0, 0, 0, 0, r * 0.4);
+      g.addColorStop(0, "#7a4a18"); g.addColorStop(1, "#3a2006");
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, r * 0.4, 0, Math.PI * 2); ctx.fill();
+      if (dorado) { ctx.strokeStyle = "rgba(255,255,255,.8)"; ctx.lineWidth = 2; ctx.stroke(); }
+      ctx.restore();
+    }
+
+    function dibujarGota(x, y, r) {
+      ctx.save(); ctx.translate(x, y);
+      // nubecita gris encima
+      ctx.fillStyle = "#6b7a8f";
+      [[-r * 0.55, -r * 1.25, r * 0.5], [0, -r * 1.45, r * 0.62], [r * 0.55, -r * 1.25, r * 0.5]].forEach(([cx, cy, cr]) => {
+        ctx.beginPath(); ctx.arc(cx, cy, cr, 0, Math.PI * 2); ctx.fill();
+      });
+      // gota
+      const g = ctx.createLinearGradient(0, -r, 0, r);
+      g.addColorStop(0, "#9fd4ff"); g.addColorStop(1, "#2f7fd1");
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.moveTo(0, -r * 0.9);
+      ctx.bezierCurveTo(r * 0.8, 0, r * 0.75, r * 0.85, 0, r * 0.85);
+      ctx.bezierCurveTo(-r * 0.75, r * 0.85, -r * 0.8, 0, 0, -r * 0.9);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function dibujarCanasta(c) {
+      const { x, y, w, h } = c;
+      ctx.save(); ctx.translate(x, y);
+      // asa
+      ctx.strokeStyle = "#8a5a22"; ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.ellipse(0, 0, w * 0.38, h * 0.95, 0, Math.PI, 0); ctx.stroke();
+      // cuerpo
+      const g = ctx.createLinearGradient(0, 0, 0, h);
+      g.addColorStop(0, "#d79b4f"); g.addColorStop(1, "#9c6328");
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.moveTo(-w / 2, 0); ctx.lineTo(w / 2, 0); ctx.lineTo(w * 0.38, h); ctx.lineTo(-w * 0.38, h); ctx.closePath();
+      ctx.fill();
+      // tejido
+      ctx.strokeStyle = "rgba(90,50,10,.35)"; ctx.lineWidth = 2;
+      for (let i = 1; i < 3; i++) { const yy = h * i / 3; ctx.beginPath(); ctx.moveTo(-w / 2 + (w * 0.12) * i / 3, yy); ctx.lineTo(w / 2 - (w * 0.12) * i / 3, yy); ctx.stroke(); }
+      for (let i = -3; i <= 3; i++) { ctx.beginPath(); ctx.moveTo(i * w / 8, 0); ctx.lineTo(i * w / 8 * 0.76, h); ctx.stroke(); }
+      // borde
+      ctx.fillStyle = "#b9793a"; ctx.fillRect(-w / 2 - 4, -5, w + 8, 10);
+      ctx.restore();
+    }
+
+    // ---- lógica ----
+    function nuevaPartida() {
+      ajustarLienzo();
+      const w = Math.min(Math.max(AN * 0.24, 80), 130);
+      canasta = { x: AN / 2, y: AL - Math.max(70, AL * 0.11), w, h: w * 0.5, objetivo: AN / 2 };
+      objetos = []; efectos = []; puntos = 0; vidas = 3; tiempo = 0; siguiente = 0.6;
+      actualizarHud();
+      panelInicio.hidden = true; panelFin.hidden = true;
+      jugando = true; ultimo = performance.now();
+      cancelAnimationFrame(anim); anim = requestAnimationFrame(bucle);
+    }
+
+    function actualizarHud() {
+      hudPuntos.textContent = "🌻 " + puntos;
+      hudVidas.textContent = "❤️".repeat(vidas) + "🤍".repeat(3 - vidas);
+    }
+
+    function soltarObjeto() {
+      const dificultad = Math.min(tiempo / 75, 1);           // va subiendo en 75 s
+      const t = Math.random();
+      const tipo = t < 0.06 ? "dorado" : t < 0.06 + 0.13 + dificultad * 0.17 ? "gota" : "girasol";
+      const r = tipo === "gota" ? 18 : tipo === "dorado" ? 30 : azar(25, 31);
+      objetos.push({
+        tipo, r, x: azar(r + 10, AN - r - 10), y: -r * 2,
+        v: azar(140, 200) + dificultad * 200 + (tipo === "dorado" ? 60 : 0),
+        giro: azar(0, 6.28), vg: azar(-2, 2), vx: azar(-20, 20),
+      });
+    }
+
+    function efecto(x, y, texto, color) { efectos.push({ x, y, texto, color, vida: 1 }); }
+
+    function terminar() {
+      jugando = false;
+      const record = leerRecord(), nuevo = puntos > record;
+      perfil.partidas++;
+      perfil.puntosTotales += puntos;
+      if (nuevo) guardarRecord(puntos); else guardarPerfil();
+      setTimeout(revisarLogros, 600);
+      document.getElementById("finPuntos").textContent = puntos + " 🌻";
+      document.getElementById("finTitulo").textContent = nuevo && puntos > 0 ? "¡Nuevo récord!" : "¡Bien hecho!";
+      let msg;
+      if (puntos >= 60)      msg = `¡Eres la reina de los girasoles, ${perfil.nombre}! 👑🌻`;
+      else if (puntos >= 35) msg = "¡Increíble! Tienes un campo entero 🌻🌻🌻";
+      else if (puntos >= 15) msg = "¡Muy bien! Ya tienes un ramo precioso 💐";
+      else                   msg = "¡Inténtalo otra vez, tú puedes! 💪";
+      document.getElementById("finMensaje").textContent = msg + (nuevo ? "" : `  ·  Récord: ${record}`);
+      panelFin.hidden = false;
+      vibrar([60, 40, 60]);
+    }
+
+    function bucle(ahora) {
+      if (!juegoAbierto) return;
+      const dt = Math.min((ahora - ultimo) / 1000, 0.05); ultimo = ahora;
+      ctx.clearRect(0, 0, AN, AL);
+
+      // fondo: sol y pasto
+      ctx.fillStyle = "rgba(255, 224, 102, .9)";
+      ctx.beginPath(); ctx.arc(AN - 50, 90, 34, 0, Math.PI * 2); ctx.fill();
+
+      if (jugando) {
+        tiempo += dt;
+        siguiente -= dt;
+        if (siguiente <= 0) { soltarObjeto(); siguiente = Math.max(0.32, 0.85 - tiempo * 0.008) * azar(0.7, 1.2); }
+        canasta.x += (canasta.objetivo - canasta.x) * Math.min(1, dt * 18);
+      }
+
+      for (let i = objetos.length - 1; i >= 0; i--) {
+        const o = objetos[i];
+        if (jugando) { o.y += o.v * dt; o.x += o.vx * dt; o.giro += o.vg * dt; }
+        // ¿cayó en la canasta?
+        if (jugando && o.y + o.r * 0.5 > canasta.y && o.y < canasta.y + canasta.h * 0.6 &&
+            Math.abs(o.x - canasta.x) < canasta.w / 2) {
+          objetos.splice(i, 1);
+          if (o.tipo === "gota") {
+            vidas--; efecto(o.x, canasta.y - 10, "💧 -1 ❤️", "#2f7fd1"); vibrar(80);
+            if (vidas <= 0) { actualizarHud(); terminar(); }
+          } else {
+            const p = o.tipo === "dorado" ? 5 : 1;
+            puntos += p; perfil.totalGirasoles++; if (o.tipo === "dorado") perfil.totalDorados++;
+            efecto(o.x, canasta.y - 10, "+" + p, o.tipo === "dorado" ? "#e0a800" : "#e08a00");
+            vibrar(o.tipo === "dorado" ? 30 : 10);
+          }
+          actualizarHud();
+          continue;
+        }
+        if (o.y - o.r > AL) { objetos.splice(i, 1); continue; }
+        if (o.tipo === "gota") dibujarGota(o.x, o.y, o.r);
+        else dibujarGirasol(o.x, o.y, o.r, o.giro, o.tipo === "dorado");
+      }
+
+      dibujarCanasta(canasta);
+
+      // textitos flotantes "+1"
+      ctx.textAlign = "center"; ctx.font = "700 22px Quicksand, system-ui, sans-serif";
+      for (let i = efectos.length - 1; i >= 0; i--) {
+        const e = efectos[i];
+        e.vida -= dt * 1.4; e.y -= dt * 60;
+        if (e.vida <= 0) { efectos.splice(i, 1); continue; }
+        ctx.globalAlpha = e.vida; ctx.fillStyle = e.color; ctx.fillText(e.texto, e.x, e.y);
+      }
+      ctx.globalAlpha = 1;
+
+      anim = requestAnimationFrame(bucle);
+    }
+
+    // mover la canasta con el dedo
+    function moverCanasta(e) {
+      if (!jugando) return;
+      const r = lienzo.getBoundingClientRect();
+      canasta.objetivo = Math.max(canasta.w / 2, Math.min(AN - canasta.w / 2, e.clientX - r.left));
+    }
+    lienzo.addEventListener("pointerdown", (e) => { e.preventDefault(); moverCanasta(e); });
+    lienzo.addEventListener("pointermove", moverCanasta);
+
+    function abrirJuego() {
+      juegoAbierto = true;
+      capaJuego.classList.add("abierto");
+      ajustarLienzo();
+      const w = Math.min(Math.max(AN * 0.24, 80), 130);
+      canasta = { x: AN / 2, y: AL - Math.max(70, AL * 0.11), w, h: w * 0.5, objetivo: AN / 2 };
+      objetos = []; efectos = []; puntos = 0; vidas = 3; actualizarHud();
+      const rec = leerRecord();
+      document.getElementById("recordInicio").textContent = rec ? `🏆 Tu récord: ${rec} girasoles` : "";
+      panelInicio.hidden = false; panelFin.hidden = true; jugando = false;
+      ultimo = performance.now(); cancelAnimationFrame(anim); anim = requestAnimationFrame(bucle);
+    }
+    function cerrarJuego() {
+      juegoAbierto = false; jugando = false;
+      cancelAnimationFrame(anim);
+      capaJuego.classList.remove("abierto");
+    }
+
+    document.getElementById("btnJugar").addEventListener("click", abrirJuego);
+    document.getElementById("btnEmpezar").addEventListener("click", nuevaPartida);
+    document.getElementById("btnOtraVez").addEventListener("click", nuevaPartida);
+    document.getElementById("btnVolver").addEventListener("click", cerrarJuego);
+    document.getElementById("btnCerrar").addEventListener("click", cerrarJuego);
+    document.addEventListener("visibilitychange", () => { if (document.hidden && jugando) ultimo = performance.now(); });
+
+    // ==================== 8. PERFIL (se guarda en el celular) ====================
+    const PERFIL_BASE = {
+      nombre: "Damaris", avatar: "🌻", tema: "dia",
+      record: 0, partidas: 0, puntosTotales: 0, totalGirasoles: 0, totalDorados: 0,
+      globos: 0, toquesFlores: 0, visitas: 0, cambioAvatar: false, logros: {},
+    };
+    function cargarPerfil() {
+      let p = {};
+      try { p = JSON.parse(localStorage.getItem("perfilGirasoles")) || {}; } catch {}
+      p = Object.assign({}, PERFIL_BASE, p);
+      try { p.record = Math.max(p.record, +localStorage.getItem("recordGirasoles") || 0); } catch {}
+      return p;
+    }
+    const perfil = cargarPerfil();
+    function guardarPerfil() { try { localStorage.setItem("perfilGirasoles", JSON.stringify(perfil)); } catch {} }
+    perfil.visitas++; guardarPerfil();
+
+    const AVATARES = ["🌻", "🌼", "🌸", "🌷", "🐝", "🦋", "🐞", "🐰", "🐱", "🦄", "🍓", "⭐"];
+
+    const LOGROS = [
+      { id: "brote",     icono: "🌱", titulo: "Primer brote",           desc: "Atrapa tu primer girasol",          meta: 1,   valor: p => p.totalGirasoles },
+      { id: "ramo",      icono: "💐", titulo: "Un ramo precioso",       desc: "Atrapa 15 en una partida",          meta: 15,  valor: p => p.record },
+      { id: "campo",     icono: "🌻", titulo: "Campo entero",           desc: "Atrapa 35 en una partida",          meta: 35,  valor: p => p.record },
+      { id: "reina",     icono: "👑", titulo: "Reina de los girasoles", desc: "Atrapa 60 en una partida",          meta: 60,  valor: p => p.record },
+      { id: "dorado",    icono: "🌟", titulo: "Toque dorado",           desc: "Atrapa 10 girasoles dorados",       meta: 10,  valor: p => p.totalDorados },
+      { id: "canasta",   icono: "🧺", titulo: "Coleccionista",          desc: "Atrapa 300 girasoles en total",     meta: 300, valor: p => p.totalGirasoles },
+      { id: "constante", icono: "🎮", titulo: "No me rindo",            desc: "Juega 10 partidas",                 meta: 10,  valor: p => p.partidas },
+      { id: "globos",    icono: "🎈", titulo: "Pincha globos",          desc: "Revienta 25 globos",                meta: 25,  valor: p => p.globos },
+      { id: "carino",    icono: "🤗", titulo: "Cariñito",               desc: "Toca 30 girasoles del campo",       meta: 30,  valor: p => p.toquesFlores },
+      { id: "noche",     icono: "🌙", titulo: "Noche de girasoles",     desc: "Mira tu campo de noche",            meta: 1,   valor: p => p.tema === "noche" ? 1 : 0 },
+      { id: "soyyo",     icono: "✨", titulo: "Esta soy yo",            desc: "Elige un avatar",                   meta: 1,   valor: p => p.cambioAvatar ? 1 : 0 },
+      { id: "vuelve",    icono: "💛", titulo: "Siempre vuelvo",         desc: "Visita tu campo 5 veces",           meta: 5,   valor: p => p.visitas },
+    ];
+
+    const NIVELES = [[0, "Semillita 🌱"], [3, "Brote 🌿"], [6, "Girasol 🌻"], [9, "Jardinera 🧑‍🌾"], [12, "Reina del campo 👑"]];
+    function nivelActual() {
+      const n = Object.keys(perfil.logros).length;
+      return NIVELES.filter(([min]) => n >= min).pop()[1];
+    }
+
+    // --- avisos de logro (uno detrás de otro) ---
+    const colaAvisos = []; let mostrandoAviso = false;
+    function mostrarAviso(icono, texto) {
+      colaAvisos.push([icono, texto]);
+      if (!mostrandoAviso) siguienteAviso();
+    }
+    function siguienteAviso() {
+      const a = colaAvisos.shift();
+      if (!a) { mostrandoAviso = false; return; }
+      mostrandoAviso = true;
+      document.getElementById("avisoIcono").textContent = a[0];
+      document.getElementById("avisoTexto").textContent = a[1];
+      const el = document.getElementById("aviso");
+      el.classList.add("visible"); vibrar([30, 50, 30]);
+      setTimeout(() => { el.classList.remove("visible"); setTimeout(siguienteAviso, 500); }, 2800);
+    }
+
+    function revisarLogros() {
+      LOGROS.forEach(l => {
+        if (!perfil.logros[l.id] && l.valor(perfil) >= l.meta) {
+          perfil.logros[l.id] = Date.now();
+          mostrarAviso(l.icono, l.titulo);
+        }
+      });
+      guardarPerfil(); pintarPerfil();
+    }
+
+    // --- dibujar la ventana de perfil ---
+    const fmt = n => n.toLocaleString("es");
+    function pintarPerfil() {
+      document.getElementById("perfilAvaMini").textContent = perfil.avatar;
+      document.getElementById("perfilNombreMini").textContent = perfil.nombre;
+      document.getElementById("perfilAva").textContent = perfil.avatar;
+      document.getElementById("perfilNombre").textContent = perfil.nombre;
+      document.getElementById("perfilNivel").textContent = nivelActual();
+
+      document.querySelectorAll("#avatares button").forEach(b => b.classList.toggle("elegido", b.textContent === perfil.avatar));
+      document.querySelectorAll("#temas button").forEach(b => b.classList.toggle("elegido", b.dataset.tema === perfil.tema));
+
+      const stats = [
+        ["🏆", perfil.record, "Récord del juego"], ["🎮", perfil.partidas, "Partidas jugadas"],
+        ["🌻", perfil.totalGirasoles, "Girasoles atrapados"], ["🌟", perfil.totalDorados, "Girasoles dorados"],
+        ["🎈", perfil.globos, "Globos reventados"], ["🤗", perfil.toquesFlores, "Girasoles acariciados"],
+        ["💛", perfil.visitas, "Visitas a tu campo"], ["🏅", Object.keys(perfil.logros).length + "/" + LOGROS.length, "Logros"],
+      ];
+      document.getElementById("stats").innerHTML = stats.map(([i, v, t]) =>
+        `<div class="stat"><b>${i} ${typeof v === "number" ? fmt(v) : v}</b><span>${t}</span></div>`).join("");
+
+      const hechos = Object.keys(perfil.logros).length;
+      document.getElementById("resumenLogros").textContent = `Has desbloqueado ${hechos} de ${LOGROS.length} logros`;
+      document.getElementById("listaLogros").innerHTML = LOGROS.map(l => {
+        const ok = !!perfil.logros[l.id];
+        const v = Math.min(l.valor(perfil), l.meta);
+        const barra = !ok && l.meta > 1 ? `<div class="barra"><i style="width:${100 * v / l.meta}%"></i></div>` : "";
+        return `<div class="logro ${ok ? "" : "bloqueado"}">
+                  <div class="icono">${l.icono}</div>
+                  <div class="txt"><b>${l.titulo}</b><span>${l.desc}${!ok && l.meta > 1 ? ` · ${v}/${l.meta}` : ""}</span>${barra}</div>
+                  <div class="ok">${ok ? "✅" : "🔒"}</div>
+                </div>`;
+      }).join("");
+    }
+
+    // avatares
+    document.getElementById("avatares").innerHTML = AVATARES.map(a => `<button>${a}</button>`).join("");
+    document.getElementById("avatares").addEventListener("click", e => {
+      const b = e.target.closest("button"); if (!b) return;
+      perfil.avatar = b.textContent; perfil.cambioAvatar = true;
+      guardarPerfil(); revisarLogros(); vibrar(15);
+    });
+
+    // nombre
+    const campoNombre = document.getElementById("campoNombre");
+    campoNombre.value = perfil.nombre;
+    campoNombre.addEventListener("input", () => {
+      perfil.nombre = campoNombre.value.trim() || "Damaris";
+      guardarPerfil(); pintarPerfil();
+    });
+    campoNombre.addEventListener("keydown", e => { if (e.key === "Enter") campoNombre.blur(); });
+
+    // pestañas
+    document.querySelector(".pestanas").addEventListener("click", e => {
+      const b = e.target.closest("button"); if (!b) return;
+      document.querySelectorAll(".pestanas button").forEach(x => x.classList.toggle("activa", x === b));
+      document.querySelectorAll(".seccion").forEach(sec => sec.hidden = sec.dataset.sec !== b.dataset.tab);
+      campoNombre.blur();
+    });
+
+    // abrir / cerrar
+    let perfilAbierto = false;
+    const capaPerfil = document.getElementById("perfil");
+    function abrirPerfil() { perfilAbierto = true; pintarPerfil(); capaPerfil.classList.add("abierto"); }
+    function cerrarPerfil() { perfilAbierto = false; campoNombre.blur(); capaPerfil.classList.remove("abierto"); }
+    document.getElementById("btnPerfil").addEventListener("click", abrirPerfil);
+    document.getElementById("btnCerrarPerfil").addEventListener("click", cerrarPerfil);
+    capaPerfil.addEventListener("click", e => { if (e.target === capaPerfil) cerrarPerfil(); });
+
+    // ==================== 9. TEMAS: DÍA, ATARDECER, NOCHE ====================
+    function aplicarTema() {
+      document.body.classList.remove("tema-dia", "tema-atardecer", "tema-noche");
+      document.body.classList.add("tema-" + perfil.tema);
+      document.querySelectorAll(".luciernaga").forEach(l => l.remove());
+      if (perfil.tema === "noche") {
+        for (let i = 0; i < 14; i++) {
+          const l = document.createElement("div");
+          l.className = "luciernaga";
+          l.style.left = azar(0, 100) + "vw";
+          l.style.top = `calc(${azar(48, 92).toFixed(1)} * var(--h))`;
+          l.style.setProperty("--t", azar(4, 9).toFixed(1) + "s");
+          l.style.setProperty("--dx", azar(-60, 60).toFixed(0) + "px");
+          l.style.setProperty("--dy", azar(-50, 30).toFixed(0) + "px");
+          l.style.animationDelay = `${-azar(0, 5).toFixed(1)}s, ${-azar(0, 2).toFixed(1)}s`;
+          document.body.appendChild(l);
+        }
+      }
+      document.querySelector('meta[name="theme-color"]').content =
+        { dia: "#8fd3f4", atardecer: "#ff8f70", noche: "#081633" }[perfil.tema];
+    }
+    document.getElementById("temas").addEventListener("click", e => {
+      const b = e.target.closest("button"); if (!b) return;
+      perfil.tema = b.dataset.tema; guardarPerfil(); aplicarTema(); revisarLogros(); vibrar(15);
+    });
+
+    // borrar progreso (dos toques para confirmar, sin ventanas emergentes)
+    const btnBorrar = document.getElementById("btnBorrar");
+    let confirmarBorrado = false;
+    btnBorrar.addEventListener("click", () => {
+      if (!confirmarBorrado) {
+        confirmarBorrado = true; btnBorrar.textContent = "¿Segura? Toca otra vez para borrar todo";
+        setTimeout(() => { confirmarBorrado = false; btnBorrar.textContent = "Borrar mi progreso"; }, 4000);
+        return;
+      }
+      Object.assign(perfil, JSON.parse(JSON.stringify(PERFIL_BASE)), { visitas: 1 });
+      try { localStorage.removeItem("recordGirasoles"); } catch {}
+      guardarPerfil(); campoNombre.value = perfil.nombre; aplicarTema(); pintarPerfil();
+      confirmarBorrado = false; btnBorrar.textContent = "Progreso borrado ✓";
+    });
+
+    aplicarTema();
+    pintarPerfil();
+    setTimeout(revisarLogros, 3500);   // p. ej. "Siempre vuelvo" al entrar
+  </script>
+</body>
+</html>
